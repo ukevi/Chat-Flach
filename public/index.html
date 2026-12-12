@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحميل ومشاركة تطبيق Chat Flach APK</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body {
+            background: #0b1120;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+        .card {
+            background: #1e293b;
+            border-radius: 28px;
+            padding: 32px 24px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            border: 1px solid #334155;
+            position: relative;
+        }
+
+        /* Server Connection Indicator Pill */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: rgba(16, 185, 129, 0.14);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            transition: all 0.3s ease;
+        }
+        .status-badge.offline {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse-dot 2s infinite;
+        }
+        .status-badge.offline .status-dot {
+            background: #ef4444;
+            box-shadow: 0 0 8px #ef4444;
+            animation: none;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        .icon-box {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 16px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            box-shadow: 0 12px 24px -4px rgba(168, 85, 247, 0.45);
+        }
+        h1 { font-size: 25px; margin-bottom: 6px; color: #ffffff; font-weight: 800; letter-spacing: -0.5px; }
+        p.subtitle { color: #94a3b8; font-size: 14px; margin-bottom: 22px; line-height: 1.5; }
+
+        /* Download Button */
+        .btn-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            box-shadow: 0 10px 20px -3px rgba(79, 70, 229, 0.45);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -3px rgba(79, 70, 229, 0.55);
+            background: linear-gradient(135deg, #4338ca, #6d28d9);
+        }
+        .btn-download:active { transform: scale(0.98); }
+
+        /* Share Button directly below Download */
+        .btn-share {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 12px;
+            background: linear-gradient(135deg, #059669, #0d9488);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 10px 20px -3px rgba(13, 148, 136, 0.35);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-share:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -3px rgba(13, 148, 136, 0.45);
+            background: linear-gradient(135deg, #047857, #0f766e);
+        }
+        .btn-share:active { transform: scale(0.98); }
+
+        /* FAQ Section Directly Below Share Button */
+        .faq-section {
+            margin-top: 18px;
+            text-align: right;
+            background: #0f172a;
+            border-radius: 18px;
+            padding: 14px;
+            border: 1px solid #1e293b;
+        }
+        .faq-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .faq-item {
+            border-bottom: 1px solid #1e293b;
+            padding: 10px 4px;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 4px;
+        }
+        .faq-question {
+            font-size: 13px;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .faq-answer {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.55;
+            padding-right: 18px;
+        }
+
+        /* Social Share Section */
+        .social-share-section {
+            margin-top: 18px;
+            padding: 16px;
+            background: #0f172a;
+            border-radius: 16px;
+            border: 1px solid #1e293b;
+        }
+        .social-title {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .social-btn:hover {
+            transform: translateY(-1.5px);
+            filter: brightness(1.1);
+        }
+        .social-btn:active { transform: scale(0.96); }
+
+        .btn-whatsapp { background: #25D366; color: #ffffff; }
+        .btn-telegram { background: #229ED9; color: #ffffff; }
+        .btn-facebook { background: #1877F2; color: #ffffff; }
+        .btn-twitter { background: #000000; border: 1px solid #334155; color: #ffffff; }
+
+        .btn-copy-full {
+            grid-column: span 2;
+            background: #334155;
+            color: #f1f5f9;
+            font-size: 13px;
+            border: 1px dashed #475569;
+        }
+        .btn-copy-full:hover {
+            background: #475569;
+            border-color: #64748b;
+        }
+
+        .details {
+            margin-top: 20px;
+            background: #0f172a;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: right;
+            border: 1px solid #1e293b;
+        }
+        .details-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+        .details-item:last-child { margin-bottom: 0; }
+        .details-item span:first-child { color: #94a3b8; }
+        .details-item span:last-child { font-weight: 600; }
+
+        .steps {
+            margin-top: 18px;
+            text-align: right;
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid #1e293b;
+        }
+        .steps strong { color: #e2e8f0; font-size: 13px; display: block; margin-bottom: 6px; }
+        .steps ol { padding-right: 20px; margin-top: 4px; }
+        .steps li { margin-bottom: 4px; }
+
+        /* Toast feedback */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #10b981;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 999;
+            pointer-events: none;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .icon-svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Connection Status Indicator in Card Top -->
+        <div class="status-badge" id="connectionStatusBadge">
+            <span class="status-dot"></span>
+            <span id="connectionStatusText">متصل بخوادم Chat Flash (Online)</span>
+        </div>
+
+        <div class="icon-box">⚡</div>
+        <h1>Chat Flach APK</h1>
+        <p class="subtitle">الذكاء الاصطناعي الأسرع والأذكى لنظام الأندرويد</p>
+
+        <!-- 0. Open Web App directly in Browser -->
+        <a href="/public/ChatFlashApp.html" class="btn-download" style="background: linear-gradient(135deg, #06b6d4, #3b82f6); margin-bottom: 12px; box-shadow: 0 10px 20px -3px rgba(6, 182, 212, 0.45);">
+            <span style="font-size: 20px;">⚡</span>
+            <span>تشغيل التطبيق مباشرة في المتصفح (Web App)</span>
+        </a>
+
+        <!-- 1. Download Button -->
+        <a href="/chat-flach.apk" download="chat-flach.apk" class="btn-download" id="btnDownload">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+            </svg>
+            <span>تحميل ملف الـ APK (26 MB)</span>
+        </a>
+
+        <!-- 2. Share Button directly below Download Button -->
+        <button class="btn-share" id="btnMainShare" onclick="triggerMainShare()">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+                <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
+            </svg>
+            <span>مشاركة رابط التحميل مع الأصدقاء</span>
+        </button>
+
+        <!-- FAQ Section Below Share Button -->
+        <div class="faq-section">
+            <div class="faq-title">
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: #60a5fa;">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                </svg>
+                الأسئلة الشائعة (FAQ):
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">❓ ما هو تطبيق Chat Flash؟</div>
+                <div class="faq-answer">هو تطبيق ذكاء اصطناعي فائق السرعة يدعم توليد الصور والفيديوهات والذاكرة الذكية والمحادثة الصوتية المباشرة.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">📱 ما هي متطلبات تشغيل التطبيق؟</div>
+                <div class="faq-answer">يعمل على أي جهاز بنظام أندرويد 8.0 (Android Oreo) أو أحدث، وبمساحة تخزين لا تقل عن 50 ميجابايت.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🎨 هل توليد الصور والفيديوهات يتبع وصفي تماماً؟</div>
+                <div class="faq-answer">نعم، تم تزويد التطبيق بمحرك دقيق 100% يترجم وينفذ كل عنصر وحركة تطلبها دون أي تغيير أو تفاصيل غير مطلوبة.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🔒 هل بياناتي ومحادثاتي آمنة؟</div>
+                <div class="faq-answer">نعم بالكامل، يتم تخزين محادثاتك محلياً على جهازك ومزامنة حسابك الآمن عبر Google Sign-In المعتمد.</div>
+            </div>
+        </div>
+
+        <!-- 3. Social Media Quick Share Grid -->
+        <div class="social-share-section">
+            <div class="social-title">
+                <svg class="icon-svg" viewBox="0 0 24 24" style="width: 15px; height: 15px; color: #a855f7;">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+                </svg>
+                مشاركة سريعة عبر تطبيقات التواصل:
+            </div>
+            <div class="social-grid">
+                <!-- WhatsApp -->
+                <a href="#" class="social-btn btn-whatsapp" onclick="shareToWhatsApp(event)">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 012.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24"/>
+                    </svg>
+                    <span>واتساب</span>
+                </a>
+
+                <!-- Telegram -->
+                <a href="#" class="social-btn btn-telegram" onclick="shareToTelegram(event)">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                    </svg>
+                    <span>تيليجرام</span>
+                </a>
+
+                <!-- Facebook -->
+                <a href="#" class="social-btn btn-facebook" onclick="shareToFacebook(event)">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    <span>فيسبوك</span>
+                </a>
+
+                <!-- Twitter / X -->
+                <a href="#" class="social-btn btn-twitter" onclick="shareToTwitter(event)">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    <span>منصة X</span>
+                </a>
+
+                <!-- Copy Link Button -->
+                <button class="social-btn btn-copy-full" onclick="copyShareLink()">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                        <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                    </svg>
+                    <span id="copyBtnLabel">📋 نسخ رابط التحميل</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Details -->
+        <div class="details">
+            <div class="details-item">
+                <span>اسم التطبيق:</span>
+                <span>Chat Flash (Chat Flach)</span>
+            </div>
+            <div class="details-item">
+                <span>اسم الملف:</span>
+                <span dir="ltr">chat-flach.apk</span>
+            </div>
+            <div class="details-item">
+                <span>الحجم:</span>
+                <span>26 ميجابايت</span>
+            </div>
+            <div class="details-item">
+                <span>النظام المدعوم:</span>
+                <span>Android 8.0 فما فوق</span>
+            </div>
+        </div>
+
+        <!-- Installation steps -->
+        <div class="steps">
+            <strong>طريقة التثبيت على هاتفك الأندرويد:</strong>
+            <ol>
+                <li>اضغط على زر <strong>"تحميل ملف الـ APK"</strong> بالأعلى.</li>
+                <li>افتح مجلد التنزيلات (Downloads) واضغط على الملف المحمل.</li>
+                <li>اختر <strong>"تثبيت" (Install)</strong> واستمتع بالتطبيق!</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg class="icon-svg" viewBox="0 0 24 24">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+        <span id="toastText">تم نسخ رابط التحميل بنجاح ✓</span>
+    </div>
+
+    <script>
+        function getShareUrl() {
+            // Guarantee valid absolute URL on Android WebViews and mobile browsers
+            try {
+                const origin = window.location.origin && window.location.origin !== "null"
+                    ? window.location.origin
+                    : "https://ais-pre-3znzy75tz4xpk6hopgludx-827825263639.europe-west2.run.app";
+                return origin + window.location.pathname;
+            } catch (e) {
+                return window.location.href || "https://ais-pre-3znzy75tz4xpk6hopgludx-827825263639.europe-west2.run.app";
+            }
+        }
+
+        function getShareText() {
+            return "⚡ حمّل الآن تطبيق Chat Flash للأندرويد - أقوى تطبيق ذكاء اصطناعي سريع مع توليد الصور ومقاطع الفيديو والذاكرة الذكية! رابط التحميل المباشر:";
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message || "تم نسخ رابط التحميل بنجاح ✓";
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Web Share API with robust Android fallback
+        async function triggerMainShare() {
+            const currentUrl = getShareUrl();
+            const shareTitle = "تطبيق Chat Flash للأندرويد";
+            const shareText = getShareText() + "\n" + currentUrl;
+
+            if (navigator.share) {
+                try {
+                    // Try full share payload
+                    await navigator.share({
+                        title: shareTitle,
+                        text: shareText,
+                        url: currentUrl
+                    });
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        // Retry with URL only (some Android browsers reject both url and text together)
+                        try {
+                            await navigator.share({
+                                title: shareTitle,
+                                url: currentUrl
+                            });
+                        } catch (fallbackErr) {
+                            if (fallbackErr.name !== 'AbortError') {
+                                copyShareLink();
+                            }
+                        }
+                    }
+                }
+            } else {
+                copyShareLink();
+            }
+        }
+
+        function shareToWhatsApp(e) {
+            e.preventDefault();
+            const message = encodeURIComponent(getShareText() + "\n" + getShareUrl());
+            window.open("https://api.whatsapp.com/send?text=" + message, '_blank');
+        }
+
+        function shareToTelegram(e) {
+            e.preventDefault();
+            const url = encodeURIComponent(getShareUrl());
+            const text = encodeURIComponent(getShareText());
+            window.open("https://t.me/share/url?url=" + url + "&text=" + text, '_blank');
+        }
+
+        function shareToFacebook(e) {
+            e.preventDefault();
+            const url = encodeURIComponent(getShareUrl());
+            window.open("https://www.facebook.com/sharer/sharer.php?u=" + url, '_blank');
+        }
+
+        function shareToTwitter(e) {
+            e.preventDefault();
+            const url = encodeURIComponent(getShareUrl());
+            const text = encodeURIComponent(getShareText());
+            window.open("https://twitter.com/intent/tweet?text=" + text + "&url=" + url, '_blank');
+        }
+
+        function copyShareLink() {
+            const url = getShareUrl();
+            const copyLabel = document.getElementById('copyBtnLabel');
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    if (copyLabel) copyLabel.textContent = "✓ تم نسخ الرابط!";
+                    showToast("تم نسخ رابط تحميل Chat Flash بنجاح ✓");
+                    setTimeout(() => {
+                        if (copyLabel) copyLabel.textContent = "📋 نسخ رابط التحميل";
+                    }, 2500);
+                }).catch(() => fallbackCopy(url));
+            } else {
+                fallbackCopy(url);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast("تم نسخ رابط التحميل بنجاح ✓");
+            } catch (err) {
+                alert("يرجى نسخ الرابط يدويًا: " + text);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Connection status check (Online/Offline)
+        function updateConnectionStatus() {
+            const badge = document.getElementById('connectionStatusBadge');
+            const text = document.getElementById('connectionStatusText');
+            if (!badge || !text) return;
+
+            if (navigator.onLine) {
+                badge.classList.remove('offline');
+                text.textContent = "متصل بخوادم Chat Flash (Online)";
+            } else {
+                badge.classList.add('offline');
+                text.textContent = "غير متصل بالإنترنت (Offline)";
+            }
+        }
+
+        window.addEventListener('online', updateConnectionStatus);
+        window.addEventListener('offline', updateConnectionStatus);
+        updateConnectionStatus();
+    </script>
+</body>
+</html>

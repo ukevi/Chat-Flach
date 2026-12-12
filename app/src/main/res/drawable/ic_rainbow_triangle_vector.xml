@@ -1,0 +1,77 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Facet 1: Top to Left (Red to Orange to Yellow) -->
+    <path
+        android:pathData="M 48,10 L 14,76 L 48,50 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="48"
+                android:startY="10"
+                android:endX="14"
+                android:endY="76">
+                <item android:offset="0.0" android:color="#FFFF2D55" />
+                <item android:offset="0.5" android:color="#FFFF9500" />
+                <item android:offset="1.0" android:color="#FFFFCC00" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Facet 2: Bottom (Yellow-Green to Cyan to Electric Blue) -->
+    <path
+        android:pathData="M 14,76 L 82,76 L 48,50 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="14"
+                android:startY="76"
+                android:endX="82"
+                android:endY="76">
+                <item android:offset="0.0" android:color="#FF34C759" />
+                <item android:offset="0.4" android:color="#FF00C7BE" />
+                <item android:offset="0.8" android:color="#FF30B0C7" />
+                <item android:offset="1.0" android:color="#FF007AFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Facet 3: Right to Top (Blue to Purple to Magenta to Red) -->
+    <path
+        android:pathData="M 82,76 L 48,10 L 48,50 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="82"
+                android:startY="76"
+                android:endX="48"
+                android:endY="10">
+                <item android:offset="0.0" android:color="#FF5856D6" />
+                <item android:offset="0.5" android:color="#FFAF52DE" />
+                <item android:offset="0.8" android:color="#FFFF2D55" />
+                <item android:offset="1.0" android:color="#FFFF375F" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Inner glowing prism refraction core -->
+    <path
+        android:pathData="M 48,26 L 28,66 L 68,66 Z"
+        android:fillAlpha="0.4">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="48"
+                android:centerY="52"
+                android:gradientRadius="26">
+                <item android:offset="0.0" android:color="#FFFFFFFF" />
+                <item android:offset="0.5" android:color="#80E0E7FF" />
+                <item android:offset="1.0" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

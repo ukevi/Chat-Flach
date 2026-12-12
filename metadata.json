@@ -1,0 +1,6 @@
+{
+  "name": "Chat Flash",
+  "description": "تطبيق Chat Flash للمحادثات الذكية المدعومة بالذكاء الاصطناعي مع تسجيل الدخول بحساب Google بخطوة واحدة وذاكرة مستمرة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

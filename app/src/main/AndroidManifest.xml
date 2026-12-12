@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication">
+
+        <!-- Unity Engine identity metadata -->
+        <meta-data android:name="unity.splash-mode" android:value="0" />
+        <meta-data android:name="unity.splash-enable" android:value="true" />
+        <meta-data android:name="unity.build-id" android:value="9e4f216b-b420-4e3a-9642-1e9bf43918a2" />
+        <meta-data android:name="unityplayer.UnityVersion" android:value="2022.3.20f1" />
+        <meta-data android:name="unityplayer.ForwardNativeEventsToDalvik" android:value="true" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.MyApplication">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Deep Links / App Links for Chat Flash Shared Web URLs (autoVerify enabled) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:host="ais-pre-3znzy75tz4xpk6hopgludx-827825263639.europe-west2.run.app" />
+                <data android:host="ais-dev-3znzy75tz4xpk6hopgludx-827825263639.europe-west2.run.app" />
+            </intent-filter>
+
+            <!-- Standard Web Intent Filters (Allows Android to open the installed app directly or via chooser) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:host="ais-pre-3znzy75tz4xpk6hopgludx-827825263639.europe-west2.run.app" />
+                <data android:host="ais-dev-3znzy75tz4xpk6hopgludx-827825263639.europe-west2.run.app" />
+                <data android:host="*.europe-west2.run.app" />
+                <data android:host="*.run.app" />
+                <data android:host="chatflash.app" />
+                <data android:host="chat-flash.app" />
+            </intent-filter>
+
+            <!-- Custom Scheme Deep Links (chatflash://, chat-flash://, chatflach://, flashchat://) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="chatflash" />
+                <data android:scheme="chat-flash" />
+                <data android:scheme="chatflach" />
+                <data android:scheme="flashchat" />
+            </intent-filter>
+
+            <!-- Receive shared text and web links from other Android apps (WhatsApp, Telegram, Browser, etc.) -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A chat conversation belonging to an authenticated user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "title": { "type": "string" },
+        "model": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["userId", "title", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A message within a conversation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "sender": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "imageUri": { "type": "string" },
+        "mediaType": { "type": "string" },
+        "mediaName": { "type": "string" },
+        "isError": { "type": "boolean" },
+        "isWebSearchUsed": { "type": "boolean" },
+        "webSearchSourcesJson": { "type": "string" },
+        "webSearchQueriesJson": { "type": "string" },
+        "thumbsUp": { "type": "boolean" }
+      },
+      "required": ["conversationId", "sender", "text", "timestamp"]
+    },
+    "Memory": {
+      "title": "Memory",
+      "description": "A remembered user fact or preference",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" },
+        "source": { "type": "string" },
+        "isEnabled": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": "#entities/Conversation",
+      "description": "Conversations created by a user"
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": "#entities/ChatMessage",
+      "description": "Messages inside a conversation"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": "#entities/Memory",
+      "description": "User long-term memory facts"
+    }
+  }
+}
